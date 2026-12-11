@@ -24,6 +24,30 @@
           "value": "此问探究在七阶整数矩阵中，行正交、两条对角线的平方和条件以及元素平方互异能否同时成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The diagonal sums include both endpoint rows and the middle row. The two diagonals share their central position and each sum counts it once. A zero entry is permitted subject to distinctness.",
+        "correspondence": {
+          "conclusion": "The target asserts existence in the affirmative direction. The same matrix and scalar must meet the Gram identity, both diagonal balances and injectivity of the squared entry map.",
+          "correspondence": "The Gram identity uses multiplication by the transpose on the right. The main diagonal uses equal indices, the other diagonal uses reversal on the column axis, and injectivity ranges over ordered position pairs.",
+          "definitions": "Definition One dot One and its final sentence on page one specify an integer matrix, a nonzero integer constant, the row Gram identity, both diagonal square sums and pairwise distinct entry squares.",
+          "hypotheses": "Both axes have the same seven ordered indices starting at zero. The matrix and its nonzero integer constant are quantified together and are subject to all four matrix conditions.",
+          "reviewer": "site-review-ZqWpc4mlhtVJ4aqp6pIYNC5GA5i7tkMh2HWD0I9zU3A",
+          "scope": "This registration covers the first, order seven question. The following sentence asks for a classification of odd orders greater than five outside the powers of three.",
+          "source_statement": "The first sentence of Problem Nine dot Three on page fifteen explicitly asks whether a proper Euler magic matrix of order seven exists."
+        },
+        "dependencies": "The registration uses standard Mathlib integer matrix, finite index, finite sum and injectivity definitions. The mathematical authority is Mehat's first question and the definition credited to Müller.",
+        "domains": "Both matrix axes are Fin seven and entries and the common scalar are integers. Pair arguments identify ordered positions in the full product of the two axes.",
+        "evidence": {
+          "audit_sha256": "01ed7bac2e6c555300ce32c8d925c2331138d50622eac62da878f2b98535454f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b46ca30dbe7e9defa2139fbada764d43e4f1088905d59dc91e370f22626f028e"
+        },
+        "nonvacuity": "The matrix and scalar are existential witnesses. Every constraint is a conjunct on those same witnesses, and nonzero excludes the zero Gram constant.",
+        "preparer": "site-publication-a59f1b43a6dee96723de8e070a6670f9bb9a97b3",
+        "reviewer": "site-review-ZqWpc4mlhtVJ4aqp6pIYNC5GA5i7tkMh2HWD0I9zU3A",
+        "source_sha256": "d9b095d8d0b3cc4ce608058c95bf3bc41800e31979473e089bdf7047f3317290",
+        "target_digest": "cb2c74cf5fc0be91741ce046e1850d6e3b737d8077a251f42ebf5e322e8f49b7"
+      },
       "source": {
         "authors": [
           "Sanjit Singh Mehat"
@@ -34,7 +58,7 @@
         "revision": "a59f1b43a6dee96723de8e070a6670f9bb9a97b3",
         "sha256": "d9b095d8d0b3cc4ce608058c95bf3bc41800e31979473e089bdf7047f3317290"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cb2c74cf5fc0be91741ce046e1850d6e3b737d8077a251f42ebf5e322e8f49b7"
     }
   }

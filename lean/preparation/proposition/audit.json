@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The order is fixed at seven and every index from zero through six occurs on both axes, including both endpoints.",
+      "clause": "existence",
+      "conclusion": "The positive answer requested in the first sentence is expressed by existence of the witnesses with the entire defining conjunction.",
+      "definitions": "The two copies of Fin seven model the ordered row and column axes of a square matrix of order seven.",
+      "dependencies": "The matrix and scalar binders use standard Mathlib matrix and integer types. The following clauses supply the witness conditions.",
+      "hypotheses": "The question fixes order seven and integer entries. Its constraints are tests on the witnesses selected by the existence claim.",
+      "nonvacuity": "A matrix of the right size alone does not prove the claim. The existential witnesses must satisfy every conjunct of the target.",
+      "quantifiers": "The two existential binders choose one integer matrix and one integer scalar for all the constraints that follow.",
+      "scope_and_credit": "Mehat explicitly asks the order seven question in the first sentence of Problem Nine dot Three on page fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded explicitly. A row norm is a sum of integer squares, so the Gram identity forces the nonzero scalar to be positive.",
+      "clause": "nonzero-constant",
+      "conclusion": "An admissible witness must use a nonzero integer constant and the target states this condition directly.",
+      "definitions": "The scalar in Definition One dot One is an integer required to be nonzero and is the common sum in the three equations.",
+      "dependencies": "The comparison is integer inequality with zero. Its mathematical link to row square sums uses the next Gram clause.",
+      "hypotheses": "The explicit nonzero constraint is a conjunct on the chosen scalar and is imposed along with the three equations.",
+      "nonvacuity": "The same scalar occurs on the right of each equality, preventing an existential choice that is independent of the square sums.",
+      "quantifiers": "One existential integer scalar is shared by the Gram identity and by each of the two diagonal sums.",
+      "scope_and_credit": "The nonzero convention comes from Definition One dot One on page one, where Mehat follows the definition of Müller.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity has the common scalar on the seven diagonal positions of the Gram matrix and zero on every other position.",
+      "clause": "row-gram",
+      "conclusion": "Every row has squared norm equal to the common scalar, and each inner product between distinct rows vanishes.",
+      "definitions": "Right multiplication by the transpose forms the row Gram matrix. The unit matrix multiplied by the scalar is the scaled identity.",
+      "dependencies": "Standard matrix multiplication, the transpose, the square identity and integer scalar multiplication realize the paper equation.",
+      "hypotheses": "The product uses the same chosen matrix and its transpose, and the same nonzero integer as the diagonal conditions.",
+      "nonvacuity": "This is an equality of full matrices and imposes all off diagonal inner products together with each individual row norm.",
+      "quantifiers": "The matrix equality constrains every ordered pair of row indices by an integer inner product.",
+      "scope_and_credit": "This is equation one of Mehat’s Definition One dot One, with the matrix order specialized to seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint entries and the central entry occur once each, along with all other main diagonal entries.",
+      "clause": "main-diagonal",
+      "conclusion": "The sum of the seven main diagonal entry squares equals the common constant as required by equation two.",
+      "definitions": "The main diagonal uses matching indices and squares the integer entry at each such position before summation.",
+      "dependencies": "Finset univ enumerates all seven indices and integer exponentiation by two gives the required entrywise squares.",
+      "hypotheses": "The summands come from the chosen matrix and the right side is the same integer used in the row Gram equation.",
+      "nonvacuity": "This is a numerical identity on the selected matrix. The Gram clause constrains row sums and this clause also constrains the diagonal.",
+      "quantifiers": "The finite sum ranges once over every index of Fin seven, using each index for both row and column.",
+      "scope_and_credit": "Mehat’s Definition One dot One, equation two on page one, provides this requirement at the fixed order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the endpoint rows reversal exchanges zero and six. The middle row keeps column three, so the center occurs once in this sum.",
+      "clause": "anti-diagonal",
+      "conclusion": "The sum of the seven antidiagonal entry squares equals the shared constant as required by equation three.",
+      "definitions": "Finite index reversal on Fin seven has numerical value six minus the original zero based index.",
+      "dependencies": "Finset univ supplies the complete index range and Fin.rev realizes the required reversal on the column axis.",
+      "hypotheses": "The chosen matrix is evaluated at the reversed column position in its existing row, and the same common constant is used.",
+      "nonvacuity": "The column reverses in every indexed term, supplying a full second diagonal constraint despite the shared center.",
+      "quantifiers": "The finite sum ranges over all seven row indices, pairing each with its reversed column index.",
+      "scope_and_credit": "Mehat’s Definition One dot One, equation three on page one, provides the antidiagonal requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Entries of opposite sign with the same magnitude collide. A zero entry is allowed individually, and a second zero would collide.",
+      "clause": "properness",
+      "conclusion": "Equality of two entry squares forces equality of the positions. Equivalently, different positions have different entry squares.",
+      "definitions": "Each position consists of a row and a column index, and the mapped integer is the square of the entry at that position.",
+      "dependencies": "The product index type enumerates all positions and Function.Injective states the equality implication for the squared entry map.",
+      "hypotheses": "Properness augments the Gram and diagonal equations and applies to the full grid, including both diagonals.",
+      "nonvacuity": "Pairs sharing a row or a column are covered, as are pairs from different rows and columns, so distinctness is global.",
+      "quantifiers": "Injectivity quantifies over every pair of ordered positions in the forty nine entry grid of the one chosen matrix.",
+      "scope_and_credit": "The sentence immediately after equation three in Mehat’s Definition One dot One supplies properness. Mehat’s first question invokes that definition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b46ca30dbe7e9defa2139fbada764d43e4f1088905d59dc91e370f22626f028e",
+  "repository": "lean4human/L4H-20261211-225821-34D0-ProperEulerMagicMatrixOfOrderSeven",
+  "reviewer_operation": "site-review-ZqWpc4mlhtVJ4aqp6pIYNC5GA5i7tkMh2HWD0I9zU3A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page fifteen explicitly poses the order seven existence question in the first sentence of Problem Nine dot Three. Page one supplies the ambient integer domain, the nonzero constant, all three equalities and the final properness requirement. The six anchored clauses account for the witness domain and order, the constant, the Gram equation, the two diagonals and global injectivity of entry squares. The next sentence on page fifteen separately asks which odd orders greater than five outside the powers of three admit proper examples.",
+  "source_digest": "d9b095d8d0b3cc4ce608058c95bf3bc41800e31979473e089bdf7047f3317290",
+  "target_id": "proposition"
+}

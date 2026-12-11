@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does a proper Euler magic matrix of order seven exist? The required data are an integer matrix $M\\in\\mathbb{Z}^{7\\times 7}$ and a nonzero integer $\\gamma$ that satisfy all three equations below.",
+      "id": "existence",
+      "lean_fragment": "∃ (M : Matrix (Fin 7) (Fin 7) ℤ) (gamma : ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and a nonzero integer $\\gamma$ that satisfy all three equations below.",
+      "id": "nonzero-constant",
+      "lean_fragment": "gamma ≠ 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "MM^{\\mathsf T} &= \\gamma I_7,\\\\",
+      "id": "row-gram",
+      "lean_fragment": "M * M.transpose = gamma • (1 : Matrix (Fin 7) (Fin 7) ℤ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{i=0}^{6}M_{i,i}^{\\,2} &= \\gamma,\\\\",
+      "id": "main-diagonal",
+      "lean_fragment": "Finset.univ.sum (fun i : Fin 7 => (M i i) ^ 2) = gamma ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{i=0}^{6}M_{i,6-i}^{\\,2} &= \\gamma.",
+      "id": "anti-diagonal",
+      "lean_fragment": "Finset.univ.sum (fun i : Fin 7 => (M i (Fin.rev i)) ^ 2) = gamma ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrix must also have $M_{i,j}^{\\,2}\\ne M_{r,s}^{\\,2}$ for every two distinct positions $(i,j)$ and $(r,s)$.",
+      "id": "properness",
+      "lean_fragment": "Function.Injective (fun p : Fin 7 × Fin 7 => (M p.1 p.2) ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a59f1b43a6dee96723de8e070a6670f9bb9a97b3",
+  "reading": {
+    "en": {
+      "contribution": "This registration translates the first question of Problem Nine dot Three into the existence of an integer matrix of order seven together with its nonzero common square sum, retaining the requirement of distinct entry squares.",
+      "credit": "Sanjit Singh Mehat explicitly posed the order seven question. The definition follows P. Müller. Mehat credits S. D. Kominers for the order five example and the earlier observation about odd orders greater than five.",
+      "motivation": "Order seven is the first odd order beyond five. The question asks whether equal row norms, orthogonal rows, the two diagonal square sums, and distinct entry squares can all occur in that order.",
+      "statement": "Does a proper Euler magic matrix of order seven exist? The required data are an integer matrix $M\\in\\mathbb{Z}^{7\\times 7}$ and a nonzero integer $\\gamma$ that satisfy all three equations below.\n\n$$\n\\begin{aligned}\nMM^{\\mathsf T} &= \\gamma I_7,\\\\\n\\sum_{i=0}^{6}M_{i,i}^{\\,2} &= \\gamma,\\\\\n\\sum_{i=0}^{6}M_{i,6-i}^{\\,2} &= \\gamma.\n\\end{aligned}\n$$\n\nThe matrix must also have $M_{i,j}^{\\,2}\\ne M_{r,s}^{\\,2}$ for every two distinct positions $(i,j)$ and $(r,s)$.",
+      "title": "Existence of a proper Euler magic matrix of order seven"
+    },
+    "zh": {
+      "contribution": "本登记形式化第九点三题首问，要求存在七阶整数矩阵及其非零公共平方和，并保留行正交、两条对角线的平方和以及元素平方两两互异的全部条件。",
+      "credit": "Sanjit Singh Mehat 明确提出七阶问题，所用定义沿自 P. Müller。Mehat 将五阶实例及早先关于大于五的奇数阶的观察归于 S. D. Kominers。",
+      "motivation": "七是大于五的最小奇数。此问探究七阶整数矩阵能否同时具有相互正交且长度相同的行、达到相同平方和的两条对角线，以及两两不同的元素平方。",
+      "statement": "是否存在元素平方两两互异的七阶欧拉幻方矩阵？也就是问，是否存在整数矩阵 $M\\in\\mathbb{Z}^{7\\times 7}$ 和非零整数 $\\gamma$，满足以下三个等式？\n\n$$\n\\begin{aligned}\nMM^{\\mathsf T} &= \\gamma I_7,\\\\\n\\sum_{i=0}^{6}M_{i,i}^{\\,2} &= \\gamma,\\\\\n\\sum_{i=0}^{6}M_{i,6-i}^{\\,2} &= \\gamma.\n\\end{aligned}\n$$\n\n此外，任取两个不同的位置 $(i,j)$ 和 $(r,s)$，都须有 $M_{i,j}^{\\,2}\\ne M_{r,s}^{\\,2}$。",
+      "title": "七阶欧拉幻方矩阵能否具有互异的元素平方？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-225821-34D0-ProperEulerMagicMatrixOfOrderSeven",
+  "review_scope": {
+    "boundary_cases": "The diagonal sums include both endpoint rows and the middle row. The two diagonals share their central position and each sum counts it once. A zero entry is permitted subject to distinctness.",
+    "correspondence": {
+      "conclusion": "The target asserts existence in the affirmative direction. The same matrix and scalar must meet the Gram identity, both diagonal balances and injectivity of the squared entry map.",
+      "correspondence": "The Gram identity uses multiplication by the transpose on the right. The main diagonal uses equal indices, the other diagonal uses reversal on the column axis, and injectivity ranges over ordered position pairs.",
+      "definitions": "Definition One dot One and its final sentence on page one specify an integer matrix, a nonzero integer constant, the row Gram identity, both diagonal square sums and pairwise distinct entry squares.",
+      "hypotheses": "Both axes have the same seven ordered indices starting at zero. The matrix and its nonzero integer constant are quantified together and are subject to all four matrix conditions.",
+      "reviewer": "site-review-ZqWpc4mlhtVJ4aqp6pIYNC5GA5i7tkMh2HWD0I9zU3A",
+      "scope": "This registration covers the first, order seven question. The following sentence asks for a classification of odd orders greater than five outside the powers of three.",
+      "source_statement": "The first sentence of Problem Nine dot Three on page fifteen explicitly asks whether a proper Euler magic matrix of order seven exists."
+    },
+    "dependencies": "The registration uses standard Mathlib integer matrix, finite index, finite sum and injectivity definitions. The mathematical authority is Mehat's first question and the definition credited to Müller.",
+    "domains": "Both matrix axes are Fin seven and entries and the common scalar are integers. Pair arguments identify ordered positions in the full product of the two axes.",
+    "nonvacuity": "The matrix and scalar are existential witnesses. Every constraint is a conjunct on those same witnesses, and nonzero excludes the zero Gram constant.",
+    "preparer": "site-publication-a59f1b43a6dee96723de8e070a6670f9bb9a97b3",
+    "reviewer": "site-review-ZqWpc4mlhtVJ4aqp6pIYNC5GA5i7tkMh2HWD0I9zU3A",
+    "source_sha256": "d9b095d8d0b3cc4ce608058c95bf3bc41800e31979473e089bdf7047f3317290",
+    "target_digest": "cb2c74cf5fc0be91741ce046e1850d6e3b737d8077a251f42ebf5e322e8f49b7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sanjit Singh Mehat"
+    ],
+    "locator": "Section Nine, Problem Nine dot Three, first question, page fifteen",
+    "path": "README.md",
+    "prior_credit": "Sanjit Singh Mehat posed the order seven question and credits P. Müller for the definition of an Euler magic matrix.",
+    "revision": "a59f1b43a6dee96723de8e070a6670f9bb9a97b3",
+    "sha256": "d9b095d8d0b3cc4ce608058c95bf3bc41800e31979473e089bdf7047f3317290"
+  },
+  "source_digest": "d9b095d8d0b3cc4ce608058c95bf3bc41800e31979473e089bdf7047f3317290",
+  "sources": {
+    "README.md": {
+      "sha256": "d9b095d8d0b3cc4ce608058c95bf3bc41800e31979473e089bdf7047f3317290"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (M : Matrix (Fin 7) (Fin 7) ℤ) (gamma : ℤ),\n    gamma ≠ 0 ∧\n    M * M.transpose = gamma • (1 : Matrix (Fin 7) (Fin 7) ℤ) ∧\n    Finset.univ.sum (fun i : Fin 7 => (M i i) ^ 2) = gamma ∧\n    Finset.univ.sum (fun i : Fin 7 => (M i (Fin.rev i)) ^ 2) = gamma ∧\n    Function.Injective (fun p : Fin 7 × Fin 7 => (M p.1 p.2) ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "cb2c74cf5fc0be91741ce046e1850d6e3b737d8077a251f42ebf5e322e8f49b7"
+  },
+  "target_id": "proposition"
+}
