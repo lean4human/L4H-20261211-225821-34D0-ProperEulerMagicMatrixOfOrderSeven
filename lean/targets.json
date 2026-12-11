@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-225821-34D0-ProperEulerMagicMatrixOfOrderSeven",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does a proper Euler magic matrix of order seven exist? The required data are an integer matrix $M\\in\\mathbb{Z}^{7\\times 7}$ and a nonzero integer $\\gamma$ that satisfy all three equations below.\n\n$$\n\\begin{aligned}\nMM^{\\mathsf T} &= \\gamma I_7,\\\\\n\\sum_{i=0}^{6}M_{i,i}^{\\,2} &= \\gamma,\\\\\n\\sum_{i=0}^{6}M_{i,6-i}^{\\,2} &= \\gamma.\n\\end{aligned}\n$$\n\nThe matrix must also have $M_{i,j}^{\\,2}\\ne M_{r,s}^{\\,2}$ for every two distinct positions $(i,j)$ and $(r,s)$.",
+          "title": "Existence of a proper Euler magic matrix of order seven",
+          "value": "This question asks whether integer row orthogonality, the two diagonal square sums and distinct entry squares can all occur in order seven."
+        },
+        "zh": {
+          "statement": "是否存在元素平方两两互异的七阶欧拉幻方矩阵？也就是问，是否存在整数矩阵 $M\\in\\mathbb{Z}^{7\\times 7}$ 和非零整数 $\\gamma$，满足以下三个等式？\n\n$$\n\\begin{aligned}\nMM^{\\mathsf T} &= \\gamma I_7,\\\\\n\\sum_{i=0}^{6}M_{i,i}^{\\,2} &= \\gamma,\\\\\n\\sum_{i=0}^{6}M_{i,6-i}^{\\,2} &= \\gamma.\n\\end{aligned}\n$$\n\n此外，任取两个不同的位置 $(i,j)$ 和 $(r,s)$，都须有 $M_{i,j}^{\\,2}\\ne M_{r,s}^{\\,2}$。",
+          "title": "七阶欧拉幻方矩阵能否具有互异的元素平方？",
+          "value": "此问探究在七阶整数矩阵中，行正交、两条对角线的平方和条件以及元素平方互异能否同时成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sanjit Singh Mehat"
+        ],
+        "locator": "Section Nine, Problem Nine dot Three, first question, page fifteen",
+        "path": "README.md",
+        "prior_credit": "Sanjit Singh Mehat posed the order seven question and credits P. Müller for the definition of an Euler magic matrix.",
+        "revision": "a59f1b43a6dee96723de8e070a6670f9bb9a97b3",
+        "sha256": "d9b095d8d0b3cc4ce608058c95bf3bc41800e31979473e089bdf7047f3317290"
+      },
+      "state": "preparing",
+      "target_digest": "cb2c74cf5fc0be91741ce046e1850d6e3b737d8077a251f42ebf5e322e8f49b7"
+    }
+  }
 }
